@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Joe's FieldOps</title>
+
+<style>
+:root {
+  --bg:#f3f5f2;
+  --panel:#ffffff;
+  --panel2:#f8faf7;
+  --line:#d7ddd5;
+  --text:#1d241f;
+  --muted:#667064;
+
+  --green:#1f6b3a;
+  --green2:#2d8a4d;
+  --red:#d71920;
+  --red2:#a90f15;
+  --gold:#b78b2a;
+
+  --yellow:#d29922;
+  --blue:#2563eb;
+  --dark:#121712;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:var(--panel);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 8px 24px rgba(0,0,0,.06);
+}
+
+.topbar {
+  padding:14px 18px 10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+}
+
+.logo-wrap {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo-mark {
+  width:48px;
+  height:48px;
+  border-radius:999px;
+  border:4px solid var(--green);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+  color:var(--green);
+  background:white;
+}
+
+.brand {
+  font-size:25px;
+  font-weight:950;
+  letter-spacing:.2px;
+  color:var(--red);
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:3px;
+}
+
+.tabs {
+  display:flex;
+  gap:7px;
+  padding:0 18px 12px;
+  overflow-x:auto;
+}
+
+.tab {
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--text);
+  border-radius:999px;
+  padding:9px 13px;
+  font-weight:900;
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+.tab.active {
+  background:var(--green);
+  border-color:var(--green);
+  color:#fff;
+}
+
+button, input, select, textarea {
+  font:inherit;
+}
+
+button { cursor:pointer; }
+
+main {
+  max-width:1500px;
+  margin:0 auto;
+  padding:14px;
+}
+
+.hidden { display:none !important; }
+
+.summary {
+  display:grid;
+  grid-template-columns:repeat(5, minmax(140px,1fr));
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.stat {
+  background:linear-gradient(180deg,#fff,#f7faf6);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px;
+  box-shadow:0 8px 18px rgba(0,0,0,.04);
+}
+
+.stat .num {
+  font-size:31px;
+  font-weight:950;
+  color:var(--green);
+}
+
+.stat .label {
+  color:var(--muted);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  font-weight:900;
+}
+
+.controls {
+  display:grid;
+  grid-template-columns:1fr 190px 190px;
+  gap:10px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:12px;
+  margin-bottom:14px;
+}
+
+input, select, textarea {
+  width:100%;
+  background:#fff;
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 11px;
+  outline:none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color:var(--green);
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
+  gap:10px;
+}
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  margin-bottom:14px;
+  box-shadow:0 8px 18px rgba(0,0,0,.04);
+}
+
+.panel-head {
+  padding:13px 14px;
+  background:#f8faf7;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.panel-title {
+  font-size:13px;
+  font-weight:950;
+  text-transform:uppercase;
+  letter-spacing:.09em;
+  color:var(--green);
+}
+
+.card {
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:12px;
+  min-height:120px;
+}
+
+.card:hover {
+  border-color:var(--green2);
+}
+
+.card-top {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:flex-start;
+}
+
+.name {
+  font-weight:950;
+  font-size:17px;
+}
+
+.meta {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.45;
+  margin-top:4px;
+}
+
+.tags {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+
+.tag {
+  font-size:12px;
+  font-weight:900;
+  padding:4px 8px;
+  border-radius:999px;
+  border:1px solid transparent;
+  white-space:nowrap;
+}
+
+.green { background:#dff5e7; color:#145c2f; border-color:#a6dfb8; }
+.yellow { background:#fff3cd; color:#7a5900; border-color:#e8cf7d; }
+.red { background:#ffe0e0; color:#a10000; border-color:#ffaaaa; }
+.blue { background:#e3efff; color:#124da3; border-color:#a9c9ff; }
+.gray { background:#edf0ed; color:#4b554c; border-color:#d5dad5; }
+.gold { background:#fff0c7; color:#755100; border-color:#d8b75a; }
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:11px;
+}
+
+.action {
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--text);
+  border-radius:10px;
+  padding:8px 9px;
+  font-size:12px;
+  font-weight:900;
+}
+
+.action.primary { background:var(--green); border-color:var(--green); color:#fff; }
+.action.danger { background:var(--red); border-color:var(--red); color:#fff; }
+.action.success { background:#dff5e7; border-color:#a6dfb8; color:#145c2f; }
+
+.category-tabs {
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding:10px;
+  border-bottom:1px solid var(--line);
+}
+
+.category {
+  border:1px solid var(--line);
+  background:white;
+  color:var(--text);
+  border-radius:999px;
+  padding:8px 11px;
+  white-space:nowrap;
+  font-size:13px;
+  font-weight:900;
+}
+
+.category.active {
+  background:var(--red);
+  border-color:var(--red);
+  color:white;
+}
+
+.drawer {
+  position:fixed;
+  right:0;
+  top:0;
+  width:min(520px,100%);
+  height:100vh;
+  background:#fff;
+  border-left:1px solid var(--line);
+  z-index:100;
+  transform:translateX(105%);
+  transition:.18s ease;
+  display:flex;
+  flex-direction:column;
+  box-shadow:-20px 0 40px rgba(0,0,0,.18);
+}
+
+.drawer.open { transform:translateX(0); }
+
+.drawer-head {
+  padding:16px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:flex-start;
+  background:#f8faf7;
+}
+
+.drawer-title {
+  font-size:22px;
+  font-weight:950;
+  color:var(--green);
+}
+
+.drawer-body {
+  padding:14px;
+  overflow:auto;
+}
+
+.note {
+  background:#f8faf7;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px;
+  margin-top:8px;
+}
+
+.note-time {
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:4px;
+}
+
+.two-col {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.inventory-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:10px;
+  padding:10px;
+}
+
+.qty {
+  font-size:32px;
+  font-weight:950;
+  color:var(--green);
+}
+
+.footer {
+  color:var(--muted);
+  font-size:12px;
+  padding:12px 2px;
+}
+
+@media(max-width:900px) {
+  .summary { grid-template-columns:repeat(2,1fr); }
+  .controls { grid-template-columns:1fr; }
+  .topbar { flex-direction:column; align-items:flex-start; }
+}
+
+@media(max-width:520px) {
+  main { padding:10px; }
+  .summary { grid-template-columns:1fr; }
+  .grid { grid-template-columns:1fr; }
+  .two-col { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="logo-wrap">
+      <div class="logo-mark">J</div>
+      <div>
+        <div class="brand">Joe’s FieldOps</div>
+        <div class="subtitle">Crews · Jobs · Trucks · Equipment · Materials · Notes</div>
+      </div>
+    </div>
+    <button class="action primary" onclick="openDrawer('Demo','What This Is',demoText())">Demo Notes</button>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab active" onclick="setTab('dashboard',this)">Dashboard</button>
+    <button class="tab" onclick="setTab('jobs',this)">Jobs</button>
+    <button class="tab" onclick="setTab('crews',this)">Crews</button>
+    <button class="tab" onclick="setTab('equipment',this)">Equipment</button>
+    <button class="tab" onclick="setTab('inventory',this)">Inventory</button>
+    <button class="tab" onclick="setTab('issues',this)">Issues</button>
+    <button class="tab" onclick="setTab('notes',this)">Notes</button>
+  </nav>
+</header>
+
+<main>
+  <section class="summary">
+    <div class="stat"><div class="num" id="statJobs">0</div><div class="label">Active Jobs</div></div>
+    <div class="stat"><div class="num" id="statCrews">0</div><div class="label">Crews Working</div></div>
+    <div class="stat"><div class="num" id="statAvailable">0</div><div class="label">Equipment Available</div></div>
+    <div class="stat"><div class="num" id="statService">0</div><div class="label">Needs Service</div></div>
+    <div class="stat"><div class="num" id="statIssues">0</div><div class="label">Open Issues</div></div>
+  </section>
+
+  <section class="controls">
+    <input id="search" placeholder="Search truck, crew, job, material, person, location..." oninput="render()" />
+    <select id="deptFilter" onchange="render()">
+      <option value="all">All departments</option>
+      <option>Management</option>
+      <option>Office</option>
+      <option>Landscape / Construction</option>
+      <option>Mulch</option>
+      <option>Mowing</option>
+      <option>Greenhouse</option>
+      <option>Maintenance</option>
+      <option>Misc</option>
+    </select>
+    <select id="statusFilter" onchange="render()">
+      <option value="all">All statuses</option>
+      <option>Active</option>
+      <option>Available</option>
+      <option>In Use</option>
+      <option>Needs Service</option>
+      <option>Low</option>
+      <option>Done</option>
+      <option>Open</option>
+    </select>
+  </section>
+
+  <section id="dashboardView"></section>
+  <section id="jobsView" class="hidden"></section>
+  <section id="crewsView" class="hidden"></section>
+  <section id="equipmentView" class="hidden"></section>
+  <section id="inventoryView" class="hidden"></section>
+  <section id="issuesView" class="hidden"></section>
+  <section id="notesView" class="hidden"></section>
+
+  <div class="footer">Demo data only. Final build would use real logins, live updates, permissions, actual company data, phone view, and office control.</div>
+</main>
+
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div>
+      <div class="drawer-title" id="drawerTitle">Details</div>
+      <div class="meta" id="drawerSubtitle">Item details</div>
+    </div>
+    <button class="action" onclick="closeDrawer()">Close</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<script>
+let activeTab = "dashboard";
+let equipCategory = "All";
+
+let jobs = [
+  {
+    id:1,
+    name:"Springboro Entrance Install",
+    address:"Springboro, OH",
+    dept:"Landscape / Construction",
+    crew:"Jim’s Crew",
+    status:"Active",
+    start:"Today 8:00 AM",
+    eta:"Today 4:30 PM",
+    tasks:["Install arborvitae at front entrance","Level soil around bed edge","Water plants after install","Clean entrance before leaving"],
+    equipment:["Excavator #14","Truck #372","Trailer #12"],
+    materials:["Joe’s Gold Mulch","Topsoil"],
+    notes:["Customer wants front entrance done first.","Bill said make sure trees are straight before backfilling."]
+  },
+  {
+    id:2,
+    name:"Beavercreek Paver Prep",
+    address:"Beavercreek, OH",
+    dept:"Landscape / Construction",
+    crew:"Little Chad’s Crew",
+    status:"Active",
+    start:"Today 7:30 AM",
+    eta:"Tomorrow Noon",
+    tasks:["Excavate walkway","Lay paver base","Run plate compactor","Set edge restraint"],
+    equipment:["Truck #407","Plate Compactor","Skid Steer #5"],
+    materials:["Paver Base","#57 Stone"],
+    notes:["May need one extra guy after lunch.","Customer wants front walk finished first."]
+  },
+  {
+    id:3,
+    name:"Kettering Mulch Route",
+    address:"Kettering, OH",
+    dept:"Mulch",
+    crew:"Mulch Crew 1",
+    status:"Active",
+    start:"Today 9:00 AM",
+    eta:"Today 3:00 PM",
+    tasks:["Edge beds","Install black mulch","Blow off sidewalks"],
+    equipment:["Vermeer #2","Truck #411"],
+    materials:["Black Mulch"],
+    notes:["Three stops total.","Call office if mulch runs short."]
+  },
+  {
+    id:4,
+    name:"Oakwood Cleanup",
+    address:"Oakwood, OH",
+    dept:"Maintenance",
+    crew:"Brandon",
+    status:"Active",
+    start:"Today 8:15 AM",
+    eta:"Today 2:30 PM",
+    tasks:["Leaf cleanup","Bed cleanup","Bag debris","Haul out"],
+    equipment:["Trailer #19","Blowers"],
+    materials:["Bags"],
+    notes:["Easy cleanup, should be done early."]
+  },
+  {
+    id:5,
+    name:"Greenhouse Pull",
+    address:"Main Yard",
+    dept:"Greenhouse",
+    crew:"Taylor",
+    status:"Active",
+    start:"Today 10:00 AM",
+    eta:"Today 1:00 PM",
+    tasks:["Pull plant list","Stage plants for Monday","Water flats"],
+    equipment:["Flatbed"],
+    materials:["Plant flats"],
+    notes:["Stage near greenhouse door."]
+  }
+];
+
+let crews = [
+  {id:1,name:"Jim’s Crew",dept:"Landscape / Construction",lead:"Jim",people:["Jim","Jose","Moises","Angel"],location:"Springboro Entrance Install",job:"Arborvitae install / grading",status:"Active",available:"After 4:30 PM",notes:["Strong crew. Usually needs heavy equipment."]},
+  {id:2,name:"Little Chad’s Crew",dept:"Landscape / Construction",lead:"Little Chad",people:["Little Chad","Ethan"],location:"Beavercreek Paver Prep",job:"Paver base prep",status:"Active",available:"Tomorrow Noon",notes:["Could use extra guy if job runs long."]},
+  {id:3,name:"Justin’s Crew",dept:"Landscape / Construction",lead:"Justin",people:["Justin"],location:"Truck Yard",job:"Loading materials",status:"Available",available:"Now",notes:["Available for small move or delivery."]},
+  {id:4,name:"Mulch Crew 1",dept:"Mulch",lead:"Marcus",people:["Marcus","Tyler"],location:"Kettering Route",job:"Mulch beds",status:"Active",available:"Today 3:00 PM",notes:["Using Vermeer #2."]},
+  {id:5,name:"Maintenance",dept:"Maintenance",lead:"Brandon",people:["Brandon","Helper 1","Helper 2"],location:"Oakwood Cleanup",job:"Leaves / cleanup",status:"Active",available:"Today 2:30 PM",notes:["Possible source for extra guy later."]},
+  {id:6,name:"Greenhouse",dept:"Greenhouse",lead:"Taylor",people:["Taylor"],location:"Greenhouse",job:"Plant staging",status:"Active",available:"Today 1:00 PM",notes:["Plant pulls and staging."]},
+  {id:7,name:"Office Board",dept:"Office",lead:"Jamie",people:["Jamie","Jeanette","Daniel"],location:"Office",job:"Schedule / calls / dispatch",status:"Active",available:"All Day",notes:["Runs whiteboard and dispatch."]},
+  {id:8,name:"Management",dept:"Management",lead:"Joe",people:["Joe","JR","Bill","Mike"],location:"Office / Field",job:"Operations",status:"Active",available:"All Day",notes:["Daily decisions."]}
+];
+
+let equipment = [
+  {id:1,name:"Excavator #14",category:"Excavators",status:"In Use",location:"Springboro Entrance Install",assigned:"Jim’s Crew",available:"Today 4:30 PM",notes:["Needed until end of day.","Key with Jim."]},
+  {id:2,name:"Excavator #22",category:"Excavators",status:"Available",location:"Truck Yard",assigned:"None",available:"Now",notes:["Ready."]},
+  {id:3,name:"Skid Steer #5",category:"Skid Steers",status:"Needs Service",location:"Shop",assigned:"None",available:"After repair",notes:["Hydraulic leak reported.","Do not assign until checked."]},
+  {id:4,name:"Vermeer #2",category:"Vermeers",status:"In Use",location:"Kettering Route",assigned:"Mulch Crew 1",available:"Today 3:00 PM",notes:["Mulch work."]},
+  {id:5,name:"Vermeer #4",category:"Vermeers",status:"Available",location:"Greenhouse",assigned:"None",available:"Now",notes:["Ready."]},
+  {id:6,name:"Truck #372",category:"Trucks",status:"In Use",location:"Springboro Entrance Install",assigned:"Jim’s Crew",available:"End of Day",notes:["Hydraulic bed."]},
+  {id:7,name:"Truck #407",category:"Trucks",status:"In Use",location:"Beavercreek Paver Prep",assigned:"Little Chad’s Crew",available:"Tomorrow Noon",notes:["Trailer attached."]},
+  {id:8,name:"Truck #411",category:"Trucks",status:"In Use",location:"Kettering Route",assigned:"Mulch Crew 1",available:"Today 3:00 PM",notes:["Mulch route."]},
+  {id:9,name:"F350 #18",category:"Trucks",status:"Available",location:"Truck Yard",assigned:"None",available:"Now",notes:["Hydraulic bed."]},
+  {id:10,name:"Kenworth #1",category:"Trucks",status:"Available",location:"Truck Yard",assigned:"None",available:"Now",notes:["Heavy haul."]},
+  {id:11,name:"Kenworth #2",category:"Trucks",status:"In Use",location:"Material Yard",assigned:"JR",available:"Today 5:00 PM",notes:["Material run."]},
+  {id:12,name:"Tandem Dump",category:"Trucks",status:"Available",location:"Truck Yard",assigned:"None",available:"Now",notes:["Ready."]},
+  {id:13,name:"Isuzu Box #1",category:"Trucks",status:"Available",location:"Office Lot",assigned:"None",available:"Now",notes:["Small delivery."]},
+  {id:14,name:"Trailer #12",category:"Trailers",status:"In Use",location:"Springboro Entrance Install",assigned:"Jim’s Crew",available:"End of Day",notes:["Loaded with tools."]},
+  {id:15,name:"Trailer #19",category:"Trailers",status:"In Use",location:"Oakwood Cleanup",assigned:"Maintenance",available:"Today 2:30 PM",notes:["Leaf cleanup."]},
+  {id:16,name:"Trailer #24",category:"Trailers",status:"Available",location:"Truck Yard",assigned:"None",available:"Now",notes:["Empty."]},
+  {id:17,name:"Trailer #31",category:"Trailers",status:"Available",location:"Truck Yard",assigned:"None",available:"Now",notes:["Empty."]},
+  {id:18,name:"Plate Compactor",category:"Small Tools",status:"In Use",location:"Beavercreek Paver Prep",assigned:"Little Chad’s Crew",available:"Tomorrow Noon",notes:["Needed for base prep."]},
+  {id:19,name:"Mower #3",category:"Mowers",status:"Available",location:"Mower Bay",assigned:"None",available:"Now",notes:["Ready."]}
+];
+
+let inventory = [
+  {id:1,name:"Joe’s Gold Mulch",qty:7,unit:"yards",status:"Low",notes:["Special blend. Keep visible in demo."]},
+  {id:2,name:"Brown Mulch",qty:18,unit:"yards",status:"Good",notes:["Main pile."]},
+  {id:3,name:"Black Mulch",qty:22,unit:"yards",status:"Good",notes:["Enough for today."]},
+  {id:4,name:"Topsoil",qty:12,unit:"yards",status:"Low",notes:["Reorder soon."]},
+  {id:5,name:"#57 Stone",qty:18,unit:"tons",status:"Good",notes:["Common drainage stone."]},
+  {id:6,name:"#411 Gravel",qty:10,unit:"tons",status:"Low",notes:["Base material."]},
+  {id:7,name:"Pea Gravel",qty:8,unit:"tons",status:"Low",notes:["Small decorative gravel."]},
+  {id:8,name:"River Rock",qty:12,unit:"tons",status:"Good",notes:["Decorative rock."]},
+  {id:9,name:"Mason Sand",qty:9,unit:"tons",status:"Low",notes:["Check before paver jobs."]},
+  {id:10,name:"Paver Base",qty:7,unit:"tons",status:"Low",notes:["Beavercreek using some today."]},
+  {id:11,name:"Grass Seed",qty:22,unit:"bags",status:"Good",notes:["Shelf 2."]},
+  {id:12,name:"Fuel Cans",qty:4,unit:"full",status:"Low",notes:["Refill before Monday."]}
+];
+
+let issues = [
+  {id:1,title:"Skid Steer #5 needs service",severity:"High",owner:"Shop",status:"Open",notes:["Hydraulic leak. Do not assign."]},
+  {id:2,title:"Springboro may need extra labor",severity:"Medium",owner:"Office",status:"Open",notes:["Jim may need one extra guy after lunch."]},
+  {id:3,title:"Joe’s Gold Mulch low",severity:"Medium",owner:"Yard",status:"Open",notes:["Only 7 yards left."]},
+  {id:4,title:"Fuel cans low",severity:"Low",owner:"Yard",status:"Open",notes:["Only four full cans."]}
+];
+
+function demoText(){
+  return `
+    <p>This is a working mockup with sample data.</p>
+    <p>The real version would connect to Joe’s actual crews, equipment, trucks, inventory, jobs, and office workflow.</p>
+    <p>Main point: stop calling around to find trucks, equipment, people, and materials. Open the board and see it.</p>
+  `;
+}
+
+function setTab(tab, btn) {
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll("main > section").forEach(s=>{
+    if(s.id && s.id.endsWith("View")) s.classList.add("hidden");
+  });
+  document.getElementById(tab+"View").classList.remove("hidden");
+  render();
+}
+
+function statusClass(v){
+  if(["Available","Good","Done","Resolved"].includes(v)) return "green";
+  if(["In Use","Active","Medium"].includes(v)) return "yellow";
+  if(["Needs Service","High","Open"].includes(v)) return "red";
+  if(["Low"].includes(v)) return "gold";
+  return "gray";
+}
+
+function passFilters(item){
+  const s = document.getElementById("search").value.toLowerCase();
+  const d = document.getElementById("deptFilter").value;
+  const st = document.getElementById("statusFilter").value;
+  const txt = JSON.stringify(item).toLowerCase();
+
+  if(s && !txt.includes(s)) return false;
+  if(d !== "all" && item.dept && item.dept !== d) return false;
+  if(st !== "all" && item.status && item.status !== st) return false;
+  return true;
+}
+
+function itemCard(item,type){
+  const title = item.name || item.title;
+  const status = item.status || item.severity || "Info";
+  let meta = "";
+  let tags = "";
+
+  if(type==="job"){
+    meta = `${item.address}<br>Crew: ${item.crew}<br>ETA: ${item.eta}<br>Equipment: ${item.equipment.join(", ")}<br>Materials: ${item.materials.join(", ")}`;
+    tags = `<span class="tag blue">${item.dept}</span><span class="tag gray">${item.tasks.length} tasks</span>`;
+  }
+
+  if(type==="crew"){
+    meta = `Lead: ${item.lead}<br>Location: ${item.location}<br>Available: ${item.available}<br>Job: ${item.job}`;
+    tags = `<span class="tag blue">${item.dept}</span><span class="tag gray">${item.people.length} people</span>`;
+  }
+
+  if(type==="equipment"){
+    meta = `${item.category}<br>Location: ${item.location}<br>Assigned: ${item.assigned}<br>Available: ${item.available}`;
+    tags = `<span class="tag gray">${item.category}</span>`;
+  }
+
+  if(type==="inventory"){
+    meta = `${item.qty} ${item.unit}<br>${item.notes[0] || ""}`;
+    tags = `<span class="tag gray">Yard</span>`;
+  }
+
+  if(type==="issue"){
+    meta = `Owner: ${item.owner}<br>${item.notes[0] || ""}`;
+    tags = `<span class="tag gray">${item.owner}</span>`;
+  }
+
+  return `
+  <div class="card" onclick="openItem('${type}',${item.id})">
+    <div class="card-top">
+      <div>
+        <div class="name">${title}</div>
+        <div class="meta">${meta}</div>
+      </div>
+      <span class="tag ${statusClass(status)}">${status}</span>
+    </div>
+    <div class="tags">${tags}</div>
+  </div>`;
+}
+
+function renderSummary(){
+  document.getElementById("statJobs").textContent = jobs.filter(j=>j.status==="Active").length;
+  document.getElementById("statCrews").textContent = crews.filter(c=>c.status==="Active" && c.dept!=="Office" && c.dept!=="Management").length;
+  document.getElementById("statAvailable").textContent = equipment.filter(e=>e.status==="Available").length;
+  document.getElementById("statService").textContent = equipment.filter(e=>e.status==="Needs Service").length;
+  document.getElementById("statIssues").textContent = issues.filter(i=>i.status==="Open").length;
+}
+
+function renderDashboard(){
+  document.getElementById("dashboardView").innerHTML = `
+  <div class="two-col">
+    <section class="panel">
+      <div class="panel-head"><div class="panel-title">Needs Attention</div></div>
+      <div class="inventory-grid">${issues.filter(i=>i.status==="Open").slice(0,4).map(i=>itemCard(i,"issue")).join("")}</div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div class="panel-title">Available Equipment</div></div>
+      <div class="inventory-grid">${equipment.filter(e=>e.status==="Available").slice(0,6).map(e=>itemCard(e,"equipment")).join("")}</div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head"><div class="panel-title">Today’s Jobs</div></div>
+    <div class="inventory-grid">${jobs.filter(j=>j.status==="Active").map(j=>itemCard(j,"job")).join("")}</div>
+  </section>`;
+}
+
+function renderJobs(){
+  const list = jobs.filter(passFilters);
+  document.getElementById("jobsView").innerHTML = `
+  <section class="panel">
+    <div class="panel-head">
+      <div class="panel-title">Jobs</div>
+      <button class="action primary" onclick="addJob()">Add Demo Job</button>
+    </div>
+    <div class="inventory-grid">${list.map(j=>itemCard(j,"job")).join("") || `<div class="meta">No jobs match.</div>`}</div>
+  </section>`;
+}
+
+function renderCrews(){
+  const list = crews.filter(passFilters);
+  document.getElementById("crewsView").innerHTML = `
+  <section class="panel">
+    <div class="panel-head"><div class="panel-title">Crews / Departments</div></div>
+    <div class="inventory-grid">${list.map(c=>itemCard(c,"crew")).join("") || `<div class="meta">No crews match.</div>`}</div>
+  </section>`;
+}
+
+function renderEquipment(){
+  const cats = ["All","Trucks","Trailers","Excavators","Skid Steers","Vermeers","Mowers","Small Tools"];
+  const list = equipment
+    .filter(e => equipCategory==="All" || e.category===equipCategory)
+    .filter(passFilters);
+
+  document.getElementById("equipmentView").innerHTML = `
+  <section class="panel">
+    <div class="panel-head">
+      <div class="panel-title">Equipment</div>
+      <button class="action primary" onclick="addEquipment()">Add Demo Equipment</button>
+    </div>
+    <div class="category-tabs">
+      ${cats.map(c=>`<button class="category ${equipCategory===c?'active':''}" onclick="equipCategory='${c}';render()">${c}</button>`).join("")}
+    </div>
+    <div class="inventory-grid">${list.map(e=>itemCard(e,"equipment")).join("") || `<div class="meta">No equipment match.</div>`}</div>
+  </section>`;
+}
+
+function renderInventory(){
+  const list = inventory.filter(passFilters);
+  document.getElementById("inventoryView").innerHTML = `
+  <section class="panel">
+    <div class="panel-head"><div class="panel-title">Yard Inventory</div></div>
+    <div class="inventory-grid">
+      ${list.map(i=>`
+      <div class="card" onclick="openItem('inventory',${i.id})">
+        <div class="card-top">
+          <div>
+            <div class="name">${i.name}</div>
+            <div class="qty">${i.qty}</div>
+            <div class="meta">${i.unit}</div>
+          </div>
+          <span class="tag ${statusClass(i.status)}">${i.status}</span>
+        </div>
+        <div class="meta">${i.notes[0] || ""}</div>
+        <div class="actions">
+          <button class="action" onclick="event.stopPropagation(); adjustInv(${i.id},-1)">-</button>
+          <button class="action" onclick="event.stopPropagation(); adjustInv(${i.id},1)">+</button>
+        </div>
+      </div>`).join("")}
+    </div>
+  </section>`;
+}
+
+function renderIssues(){
+  const list = issues.filter(passFilters);
+  document.getElementById("issuesView").innerHTML = `
+  <section class="panel">
+    <div class="panel-head">
+      <div class="panel-title">Issues / Needs Attention</div>
+      <button class="action" onclick="clearResolved()">Clear Resolved</button>
+    </div>
+    <div class="inventory-grid">${list.map(i=>itemCard(i,"issue")).join("") || `<div class="meta">No issues match.</div>`}</div>
+  </section>`;
+}
+
+function renderNotes(){
+  const allNotes = [
+    ...jobs.flatMap(j=>j.notes.map(n=>({type:"Job",name:j.name,n}))),
+    ...crews.flatMap(c=>c.notes.map(n=>({type:"Crew",name:c.name,n}))),
+    ...equipment.flatMap(e=>e.notes.map(n=>({type:"Equipment",name:e.name,n}))),
+    ...inventory.flatMap(i=>i.notes.map(n=>({type:"Inventory",name:i.name,n}))),
+    ...issues.flatMap(i=>i.notes.map(n=>({type:"Issue",name:i.title,n})))
+  ];
+
+  document.getElementById("notesView").innerHTML = `
+  <section class="panel">
+    <div class="panel-head"><div class="panel-title">All Notes</div></div>
+    <div style="padding:10px;">
+      ${allNotes.map(x=>`
+      <div class="note">
+        <div class="note-time">${x.type} · ${x.name}</div>
+        <div>${x.n}</div>
+      </div>`).join("")}
+    </div>
+  </section>`;
+}
+
+function openItem(type,id){
+  let arr = {job:jobs,crew:crews,equipment,inventory,issue:issues}[type];
+  let item = arr.find(x=>x.id===id);
+  openDrawer(type,item.name || item.title,details(type,item));
+}
+
+function details(type,item){
+  const notes = (item.notes || []).map(n=>`<div class="note"><div class="note-time">Note</div>${n}</div>`).join("");
+
+  let controls = "";
+
+  if(type==="equipment"){
+    controls = `
+    <div class="actions">
+      <button class="action success" onclick="markEquip(${item.id},'Available')">Mark Available</button>
+      <button class="action" onclick="assignEquip(${item.id})">Assign</button>
+      <button class="action danger" onclick="markEquip(${item.id},'Needs Service')">Needs Service</button>
+    </div>`;
+  }
+
+  if(type==="job"){
+    controls = `<div class="actions"><button class="action success" onclick="toggleJob(${item.id})">${item.status==="Done"?"Reopen Job":"Mark Done"}</button></div>`;
+  }
+
+  if(type==="issue"){
+    controls = `<div class="actions"><button class="action success" onclick="resolveIssue(${item.id})">Resolve Issue</button></div>`;
+  }
+
+  return `
+    <pre class="meta" style="white-space:pre-wrap;font-family:inherit;background:#f8faf7;border:1px solid var(--line);padding:10px;border-radius:12px;">${JSON.stringify(item,null,2)}</pre>
+    ${controls}
+    <h3>Notes</h3>
+    ${notes || `<div class="meta">No notes.</div>`}
+    <textarea id="newNote" rows="3" placeholder="Add note..."></textarea>
+    <button class="action primary" style="margin-top:8px;" onclick="addNote('${type}',${item.id})">Add Note</button>
+  `;
+}
+
+function openDrawer(type,title,body){
+  document.getElementById("drawerTitle").textContent = title;
+  document.getElementById("drawerSubtitle").textContent = type;
+  document.getElementById("drawerBody").innerHTML = body;
+  document.getElementById("drawer").classList.add("open");
+}
+
+function closeDrawer(){
+  document.getElementById("drawer").classList.remove("open");
+}
+
+function addNote(type,id){
+  let arr = {job:jobs,crew:crews,equipment,inventory,issue:issues}[type];
+  let item = arr.find(x=>x.id===id);
+  let val = document.getElementById("newNote").value.trim();
+  if(!val) return;
+  item.notes.push(val);
+  render();
+  openItem(type,id);
+}
+
+function markEquip(id,status){
+  const e = equipment.find(x=>x.id===id);
+  e.status = status;
+
+  if(status==="Available"){
+    e.location = "Truck Yard";
+    e.assigned = "None";
+    e.available = "Now";
+    e.notes.push("Marked available.");
+  }
+
+  if(status==="Needs Service"){
+    e.location = "Shop";
+    e.assigned = "None";
+    e.available = "After repair";
+    e.notes.push("Marked needs service.");
+    issues.push({
+      id:Date.now(),
+      title:`${e.name} needs service`,
+      severity:"High",
+      owner:"Shop",
+      status:"Open",
+      notes:[`${e.name} was marked as needing service.`]
+    });
+  }
+
+  render();
+  openItem("equipment",id);
+}
+
+function assignEquip(id){
+  const e = equipment.find(x=>x.id===id);
+  const crewName = prompt("Assign to which crew?", e.assigned==="None" ? "Jim’s Crew" : e.assigned);
+  if(!crewName) return;
+
+  const c = crews.find(x=>x.name.toLowerCase()===crewName.toLowerCase());
+  e.assigned = crewName;
+  e.status = "In Use";
+  e.location = c ? c.location : "Assigned / location unknown";
+  e.available = c ? c.available : "Unknown";
+  e.notes.push(`Assigned to ${crewName}.`);
+
+  render();
+  openItem("equipment",id);
+}
+
+function toggleJob(id){
+  const j = jobs.find(x=>x.id===id);
+  j.status = j.status==="Done" ? "Active" : "Done";
+  j.notes.push(`Status changed to ${j.status}.`);
+  render();
+  openItem("job",id);
+}
+
+function resolveIssue(id){
+  const i = issues.find(x=>x.id===id);
+  i.status = "Resolved";
+  i.notes.push("Resolved.");
+  render();
+  openItem("issue",id);
+}
+
+function adjustInv(id,amt){
+  const i = inventory.find(x=>x.id===id);
+  i.qty = Math.max(0,i.qty + amt);
+  i.status = i.qty <= 10 ? "Low" : "Good";
+  i.notes.push(`Inventory adjusted by ${amt}.`);
+  render();
+}
+
+function clearResolved(){
+  issues = issues.filter(i=>i.status!=="Resolved");
+  render();
+}
+
+function addJob(){
+  jobs.push({
+    id:Date.now(),
+    name:"New Demo Job",
+    address:"Dayton, OH",
+    dept:"Landscape / Construction",
+    crew:"Unassigned",
+    status:"Active",
+    start:"Tomorrow",
+    eta:"TBD",
+    tasks:["Assign crew","Assign truck","Load materials"],
+    equipment:["Truck"],
+    materials:["TBD"],
+    notes:["Demo job added."]
+  });
+  render();
+}
+
+function addEquipment(){
+  equipment.push({
+    id:Date.now(),
+    name:"New Equipment",
+    category:"Small Tools",
+    status:"Available",
+    location:"Truck Yard",
+    assigned:"None",
+    available:"Now",
+    notes:["Demo equipment added."]
+  });
+  render();
+}
+
+function render(){
+  renderSummary();
+  renderDashboard();
+  renderJobs();
+  renderCrews();
+  renderEquipment();
+  renderInventory();
+  renderIssues();
+  renderNotes();
+}
+
+render();
+</script>
+
+</body>
+</html>
